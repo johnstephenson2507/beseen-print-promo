@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /thanks.html
+Disallow: /social/
+
+Sitemap: https://www.beseenprintandpromo.co.uk/sitemap.xml
