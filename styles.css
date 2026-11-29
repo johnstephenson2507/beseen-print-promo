@@ -197,3 +197,5 @@ footer address{font-style:normal;color:#b9bec8;margin-top:6px}
 .nw{white-space:nowrap}
 footer .cmyk i:nth-child(4){background:#f2f3f5}
 .small{max-width:none}
+
+.h1-place{display:block;margin-top:.5em;font-size:clamp(1.15rem,2.1vw,1.6rem);font-weight:700;line-height:1.25;letter-spacing:0}
