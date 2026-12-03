@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S&amp;S website concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, professional, local; a concept site John can click through in a meeting.
+   IDEA: the S&S brand as it stands (navy, gold, cream, arch motif) grown into a full launch site.
+   PICTURE: an arched window scene of a classroom drawn in SVG, echoing their current hero arch.
+   COLOUR and TYPE: their own tokens: navy #0a2439, gold #d8ad64, cream #fbf7ef, sage, peach; Playfair Display + DM Sans.
+   LAYOUT: concept ribbon, sticky header, hash-routed pages, footer on every page. */
+:root{color-scheme:light dark;
+--navy:#0a2439;--navy2:#10344d;--gold:#d8ad64;--cream:light-dark(#fbf7ef,#0d2233);--ink:light-dark(#1b3342,#e8edf0);
+--card:light-dark(#fff,#13324a);--sage:light-dark(#e4eee8,#183a40);--peach:light-dark(#f7e6d7,#3a2f2a);--muted:light-dark(#4d6372,#a9bac5);--line:light-dark(#e3dccd,#24465f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 "DM Sans",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,38px)}h3{font-size:21px}
+em{font-style:italic;color:var(--gold)}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.ribbon{background:var(--gold);color:var(--navy);font-size:13px;font-weight:700;text-align:center;padding:7px 12px}
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff}
+.hd{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:1280px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;flex:none}
+.logo b{display:block;font-size:11px;letter-spacing:.12em;font-weight:500;line-height:1.3}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-left:auto;align-items:center}
+nav a{text-decoration:none;font-size:14px;opacity:.85;padding:10px 0}nav a:hover,nav a.on{opacity:1;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--gold);color:var(--navy);font-weight:700;font-size:14px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn.dark{background:var(--navy);color:#fff}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.menu{display:none}
+.hero{background:var(--navy);color:#fff}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{color:#cfdae2;font-size:17px;max-width:34em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+.search{display:flex;flex-wrap:wrap;gap:8px;background:#fff;border-radius:16px;padding:8px;max-width:560px}
+.search input,.search select{flex:1 1 150px;border:0;font:16px "DM Sans",sans-serif;padding:10px;color:#1b3342;background:transparent;min-height:44px}
+.arch{aspect-ratio:4/5;max-height:520px;width:100%;border-radius:999px 999px 24px 24px;overflow:hidden;background:var(--navy2)}
+.arch svg{width:100%;height:100%;display:block}
+.trust{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px;font-size:14px;color:#cfdae2}
+.trust span::before{content:"✓ ";color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;text-decoration:none;display:block}
+a.card:hover{border-color:var(--gold)}
+.card p{color:var(--muted);margin:.3em 0 0}
+.sage{background:var(--sage)}.peach{background:var(--peach)}.ink{background:var(--navy);color:#fff}
+.ink p{color:#cfdae2}
+.tag{display:inline-block;font-size:13px;font-weight:700;background:var(--sage);color:var(--ink);border-radius:999px;padding:3px 10px;margin:0 6px 6px 0}
+.job{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;align-items:center}
+.job h3{margin:0 0 4px}.job .meta{color:var(--muted);font-size:14px}
+.pay{font-weight:700;white-space:nowrap}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 14px "DM Sans",sans-serif;cursor:pointer}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.face{aspect-ratio:1;border-radius:50% 50% 18px 18px;background:var(--peach);display:grid;place-items:center;font:500 54px "Playfair Display",serif;color:var(--navy);margin-bottom:16px}
+.steps{counter-reset:s;display:grid;gap:14px;padding:0;list-style:none}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 18px 64px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:18px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:700;display:grid;place-items:center}
+form{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,32px)}
+label{font-weight:500;font-size:14px;display:grid;gap:6px}
+input,select,textarea{font:16px "DM Sans",sans-serif;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink);min-height:44px}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.ok{display:none;background:var(--sage);border-radius:12px;padding:14px}
+.map{display:flex;flex-wrap:wrap;gap:10px}
+.map a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 18px;text-decoration:none;font-weight:500}
+.map a:hover{border-color:var(--gold)}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1.5px dashed var(--gold);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:500}
+.annot{background:light-dark(#fff6e3,#2c2a1e);border-left:4px solid var(--gold);padding:12px 16px;border-radius:8px;font-size:14px;margin:0 0 24px}
+.annot b{color:light-dark(#8a5d12,var(--gold))}
+footer{background:#081e30;color:#e7edf0;font-size:14px}
+footer .grid{gap:28px}footer a{display:block;text-decoration:none;opacity:.8;padding:4px 0}footer a:hover{opacity:1;color:var(--gold)}
+footer h3{color:#fff;font-size:18px}
+.fine{border-top:1px solid #1f3a50;margin-top:28px;padding-top:16px;opacity:.7;font-size:13px}
+.sticky-m{display:none}
+[data-page]{display:none}[data-page].show{display:block}
+@media(max-width:860px){nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--navy);flex-direction:column;align-items:flex-start;padding:8px max(5vw,16px) 18px}nav.open{display:flex}.menu{display:inline-flex;margin-left:auto}.hd .btn.top{display:none}
+.hgrid,.split{grid-template-columns:minmax(0,1fr)}.arch{max-height:360px;aspect-ratio:16/11;border-radius:200px 200px 20px 20px}
+.sticky-m{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:6;gap:8px;padding:10px;background:var(--navy)}.sticky-m .btn{flex:1;justify-content:center}body{padding-bottom:64px}}
+@media(prefers-reduced-motion:no-preference){[data-page].show{animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<div class="ribbon">Website concept by BE SEEN Online Services · for discussion with S&amp;S Education Recruitment · sample content</div>
+<header><div class="hd">
+  <a class="logo" href="#home" aria-label="S&amp;S Education Recruitment home">
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.5" fill="none" stroke="#d8ad64" stroke-width="1.5"/><text x="22" y="28" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-size="17" fill="#fff">S<tspan fill="#d8ad64" font-style="italic">&amp;</tspan>S</text></svg>
+    <span><b>EDUCATION</b><b>RECRUITMENT</b></span></a>
+  <button class="btn ghost menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav">
+    <a href="#jobs">Jobs</a><a href="#schools">For schools</a><a href="#candidates">For candidates</a><a href="#sectors">Sectors</a><a href="#send">SEND</a><a href="#areas">Areas</a><a href="#team">Our team</a><a href="#safeguarding">Safeguarding</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="btn top" href="#register">Register</a>
+</div></header>
+
+<main>
+<!-- HOME -->
+<section data-page="home">
+  <div class="band hero"><div class="wrap hgrid">
+    <div>
+      <h1>Great education starts with <em>great people.</em></h1>
+      <p>A local, family-run agency placing nursery staff, teaching assistants, teachers and SEND specialists in settings across the North East.</p>
+      <form class="search" id="qs" role="search" style="border:0">
+        <input id="qsk" placeholder="Role, e.g. nursery practitioner" aria-label="Role">
+        <select id="qsa" aria-label="Area"><option value="">Any area</option></select>
+        <button class="btn">Search jobs</button>
+      </form>
+      <div class="ctas"><a class="btn" href="#schools">I'm looking for staff ↗</a><a class="btn ghost" href="#candidates">I'm looking for work ↗</a></div>
+      <div class="trust"><span>DBS-checked candidates</span><span>Local to the North East</span><span>Reply within one working day</span></div>
+    </div>
+    <div class="arch" aria-hidden="true"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e2c2"/><stop offset="1" stop-color="#f9efe0"/></linearGradient>
+      <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a36a"/><stop offset="1" stop-color="#a9824c"/></linearGradient></defs>
+      <rect width="400" height="500" fill="url(#sky)"/>
+      <rect x="40" y="70" width="320" height="150" rx="8" fill="#1f4a3e"/><rect x="40" y="70" width="320" height="150" rx="8" fill="none" stroke="#8b6a3e" stroke-width="8"/>
+      <text x="70" y="125" font-family="Playfair Display,serif" font-size="30" fill="#f4efe4" font-style="italic">Aa Bb Cc</text>
+      <text x="70" y="175" font-family="DM Sans,sans-serif" font-size="24" fill="#f4efe4">1 + 2 = 3</text>
+      <circle cx="300" cy="150" r="26" fill="none" stroke="#d8ad64" stroke-width="4"/><path d="M300 124v52M274 150h52" stroke="#d8ad64" stroke-width="3"/>
+      <rect y="330" width="400" height="170" fill="url(#fl)"/>
+      <g><rect x="60" y="300" width="130" height="14" rx="4" fill="#e9d3ad"/><rect x="70" y="314" width="8" height="60" fill="#7a5a33"/><rect x="172" y="314" width="8" height="60" fill="#7a5a33"/></g>
+      <g><rect x="230" y="300" width="130" height="14" rx="4" fill="#e9d3ad"/><rect x="240" y="314" width="8" height="60" fill="#7a5a33"/><rect x="342" y="314" width="8" height="60" fill="#7a5a33"/></g>
+      <g><circle cx="110" cy="250" r="22" fill="#e8b48f"/><path d="M80 300c0-30 60-30 60 0z" fill="#d8ad64"/><path d="M88 248c0-28 44-28 44 0c-6-10-38-10-44 0z" fill="#5b3a26"/></g>
+      <g><circle cx="290" cy="258" r="18" fill="#c98f6b"/><path d="M265 300c0-26 50-26 50 0z" fill="#7fae9a"/></g>
+      <g><circle cx="200" cy="215" r="26" fill="#f0c7a4"/><path d="M164 300c0-50 72-50 72 0z" fill="#0a2439"/><path d="M176 206c4-20 44-20 48 0" fill="#3d2a1e"/></g>
+      <rect x="120" y="292" width="40" height="10" rx="2" fill="#fbf7ef"/><rect x="270" y="292" width="40" height="10" rx="2" fill="#f7e6d7"/>
+      <rect y="440" width="400" height="60" fill="#0a2439" opacity=".55"/>
+      <text x="24" y="478" font-family="Playfair Display,serif" font-size="22" fill="#fff">The right people make all the difference.</text>
+    </svg></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <p class="annot"><b>Concept note:</b> a jobs search on the homepage, trust points and two clear paths. Every page below is reachable from the menu.</p>
+    <h2>Who we help</h2>
+    <div class="grid">
+      <a class="card sage" href="#schools"><h3>Schools and nurseries</h3><p>Permanent and supply staff, matched to your setting and vetted before they arrive.</p></a>
+      <a class="card peach" href="#candidates"><h3>Candidates</h3><p>Nursery, classroom and SEND roles close to home, with a team who knows you by name.</p></a>
+      <a class="card ink" href="#team"><h3>Meet Kevin and Rachael</h3><p>A small, local team. You always speak to the people doing the work.</p></a>
+    </div>
+  </div></div>
+  <div class="band" style="padding-top:0"><div class="wrap">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px"><h2 style="margin:0">Latest jobs</h2><a class="btn dark" href="#jobs">All jobs ↗</a></div>
+    <div class="grid" id="latest" style="margin-top:20px"></div>
+    <p class="note">Sample vacancies for illustration only.</p>
+  </div></div>
+  <div class="band sage"><div class="wrap split">
+    <div><h2>What schools and candidates say</h2><p>Google reviews will show here automatically once they start coming in, alongside short placement stories.</p><a class="btn dark" href="#contact">Leave us a review</a></div>
+    <div class="card" style="text-align:center"><div style="font:600 46px 'Playfair Display',serif;color:var(--gold)">★★★★★</div><p>Live Google reviews widget goes here</p></div>
+  </div></div>
+</section>
+
+<!-- JOBS -->
+<section data-page="jobs"><div class="band"><div class="wrap">
+  <p class="annot"><b>Concept note:</b> S&amp;S add and remove jobs themselves. Each job gets its own page, Google Jobs markup and a share preview for Facebook.</p>
+  <h1>Current vacancies</h1>
+  <div class="filters" id="filt"></div>
+  <div style="display:grid;gap:14px" id="joblist"></div>
+  <p class="note">Sample vacancies for illustration only.</p>
+</div></div></section>
+
+<!-- JOB DETAIL -->
+<section data-page="job"><div class="band"><div class="wrap split" id="jobdetail"></div></div></section>
+
+<!-- SCHOOLS -->
+<section data-page="schools"><div class="band"><div class="wrap split">
+  <div>
+    <h1>Staff you can trust, <em>when you need them.</em></h1>
+    <p>Tell us what you need and we'll come back within one working day with a plan and a clear quote.</p>
+    <ol class="steps"><li><b>Tell us the role.</b> Setting, hours, start date.</li><li><b>We shortlist.</b> Vetted, interviewed, matched to your setting.</li><li><b>You meet them.</b> Trial days arranged around you.</li><li><b>We stay in touch.</b> Check-ins after every placement.</li></ol>
+    <a class="btn ghost" href="#safeguarding" style="margin-top:8px">How we vet candidates ↗</a>
+  </div>
+  <div id="sf"></div>
+</div></div></section>
+
+<!-- CANDIDATES -->
+<section data-page="candidates"><div class="band"><div class="wrap split">
+  <div>
+    <h1>Your next role, <em>close to home.</em></h1>
+    <p>Register once and we'll match you to nursery, school, SEND and college roles that fit your experience and the hours you want.</p>
+    <div class="grid" style="margin:20px 0"><div class="card sage"><h3>Free to join</h3><p>No fees, ever.</p></div><div class="card peach"><h3>Your say first</h3><p>We never send your CV without asking.</p></div></div>
+    <a class="btn dark" href="#jobs">Browse jobs ↗</a>
+  </div>
+  <div id="cf"></div>
+</div></div></section>
+
+<!-- REGISTER -->
+<section data-page="register"><div class="band"><div class="wrap" style="max-width:640px">
+  <h1>Register with S&amp;S</h1>
+  <div class="tabs" role="tablist"><button class="chip on" data-r="c" role="tab">I'm looking for work</button><button class="chip" data-r="s" role="tab">I'm looking for staff</button></div>
+  <div id="rf"></div>
+</div></div></section>
+
+<!-- SECTORS -->
+<section data-page="sectors"><div class="band"><div class="wrap">
+  <p class="annot"><b>Concept note:</b> one page per sector gives Google more to rank, such as "SEND teaching assistant jobs".</p>
+  <h1>Sectors we cover</h1>
+  <div class="grid" id="sectorgrid"></div>
+</div></div></section>
+<section data-page="sector"><div class="band"><div class="wrap" id="sectordetail"></div></div></section>
+
+<!-- SEND SPECIALISM -->
+<section data-page="send">
+  <div class="band hero"><div class="wrap hgrid">
+    <div>
+      <a href="#sectors" style="color:#cfdae2">← All sectors</a>
+      <h1 style="margin-top:12px">SEND recruitment, <em>done with care.</em></h1>
+      <p>Specialist teachers, teaching assistants and 1:1 support staff for special schools, resource bases, alternative provision and mainstream SEND support across the North East.</p>
+      <div class="ctas"><a class="btn" href="#schools">Request SEND staff ↗</a><a class="btn ghost" href="#register">Find SEND work ↗</a></div>
+    </div>
+    <div class="card" style="background:#10344d;border-color:#24465f;color:#fff">
+      <h3>Why work in SEND with S&amp;S</h3>
+      <p style="color:#cfdae2">Qualified teachers in SEND roles can earn an SEN allowance on top of salary, currently around £2,800 to £5,500 a year.</p>
+      <p style="color:#cfdae2">Rewarding, in-demand roles with training to help you grow, such as Team Teach, autism awareness and Makaton.</p>
+    </div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <p class="annot"><b>Concept note:</b> a dedicated SEND page positions S&amp;S as specialists in a high-demand, better-paid area, and gives Google a strong page for searches like "SEND teaching assistant jobs Newcastle".</p>
+    <div class="grid">
+      <div class="card sage"><h3>Roles we fill</h3><p>SEND teachers, SEND teaching assistants, 1:1 support workers, behaviour mentors, learning mentors, SENCO support.</p></div>
+      <div class="card peach"><h3>Settings we support</h3><p>Special schools, resource bases in mainstream schools, pupil referral units, alternative provision and colleges.</p></div>
+      <div class="card"><h3>Matched with care</h3><p>We match people on experience with specific needs, such as autism, SEMH, PMLD or speech and language, not just availability.</p></div>
+    </div>
+    <h2 style="margin-top:40px">Current SEND jobs</h2>
+    <div style="display:grid;gap:14px" id="sendjobs"></div>
+    <p class="note">Sample vacancies for illustration only. SEN allowance figures to be checked against the latest teachers' pay guidance before launch.</p>
+  </div></div>
+</section>
+
+<!-- AREAS -->
+<section data-page="areas"><div class="band"><div class="wrap">
+  <p class="annot"><b>Concept note:</b> local area pages help S&amp;S show up for searches like "nursery staff Sunderland".</p>
+  <h1>Areas we cover</h1>
+  <p style="max-width:40em">Based in Ponteland, working with nurseries, schools and colleges across the North East.</p>
+  <div class="map" id="arealinks"></div>
+</div></div></section>
+<section data-page="area"><div class="band"><div class="wrap" id="areadetail"></div></div></section>
+
+<!-- TEAM -->
+<section data-page="team"><div class="band"><div class="wrap">
+  <h1>Meet the team</h1>
+  <p style="max-width:40em">S&amp;S was set up by Kevin Scrafton and Rachael Scott to do education recruitment the personal way.</p>
+  <div class="grid" style="margin-top:24px">
+    <div class="card"><div class="face">K</div><h3>Kevin Scrafton</h3><p>Director</p><p>Short bio, background and favourite part of the job go here, with a real photo.</p></div>
+    <div class="card"><div class="face" style="background:var(--sage)">R</div><h3>Rachael Scott</h3><p>Director</p><p>Short bio, background and favourite part of the job go here, with a real photo.</p></div>
+    <div class="card ink"><h3>Why family-run matters</h3><p>One point of contact, fast decisions, and people who know every candidate personally.</p><a class="btn" href="#contact" style="margin-top:16px">Say hello ↗</a></div>
+  </div>
+  <p class="note">Bios and photos to be supplied by S&amp;S.</p>
+</div></div></section>
+
+<!-- SAFEGUARDING -->
+<section data-page="safeguarding"><div class="band"><div class="wrap split">
+  <div>
+    <h1>Safeguarding and vetting</h1>
+    <p>Every candidate is checked before they work with children. Here's what that means in practice.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px"><span class="badge">REC member badge (when joined)</span><span class="badge">Other accreditations</span></div>
+  </div>
+  <ol class="steps">
+    <li><b>Enhanced DBS check</b> with children's barred list.</li>
+    <li><b>Two references,</b> including the most recent employer.</li>
+    <li><b>Right to work and ID</b> checked in person.</li>
+    <li><b>Qualifications verified,</b> such as Level 3 or QTS.</li>
+    <li><b>Face-to-face interview</b> covering safeguarding knowledge.</li>
+  </ol>
+</div><p class="note wrap">Wording to be confirmed with S&amp;S so it matches their actual process.</p></div></section>
+
+<!-- CONTACT -->
+<section data-page="contact"><div class="band"><div class="wrap split">
+  <div>
+    <h1>Let's talk</h1>
+    <p><b>Phone:</b> 0191 540 2468<br><b>Email:</b> info@sseducationrecruitment.co.uk<br><b>Office:</b> 19 Main Street, Ponteland, NE20 9NH<br><b>Hours:</b> Monday to Friday, 9am to 6pm</p>
+    <div class="ctas"><a class="btn" href="tel:01915402468">Call us</a><a class="btn ghost" href="#register">Register</a></div>
+    <div class="card sage"><h3>Worked with us?</h3><p>A Google review helps other schools and candidates find us. The review button and QR code go here.</p></div>
+  </div>
+  <form id="contactf"><h3>Send a message</h3><label>Name<input required></label><label>Email<input type="email" required></label><label>Message<textarea rows="4" required></textarea></label><button class="btn">Send message</button><div class="ok">Thanks. In the real site this goes straight to S&amp;S's inbox.</div></form>
+</div></div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <div class="grid">
+    <div><h3>S&amp;S Education Recruitment</h3><p style="opacity:.8">Recruiting today's talent, shaping tomorrow's future.</p></div>
+    <div><h3>Explore</h3><a href="#jobs">Jobs</a><a href="#schools">For schools</a><a href="#candidates">For candidates</a><a href="#team">Our team</a></div>
+    <div><h3>Sectors</h3><div id="fsec"></div></div>
+    <div><h3>Areas</h3><div id="farea"></div></div>
+  </div>
+  <div class="fine">Scrafton &amp; Scott Education Recruitment Ltd · Company no. 17528864 · Registered in England and Wales<br>Concept design by BE SEEN Online Services. Not a live website.</div>
+</div></footer>
+<div class="sticky-m"><a class="btn" href="tel:01915402468">Call</a><a class="btn ghost" style="color:#fff" href="#jobs">Find jobs</a></div>
+
+<script>
+{
+const sectors=[
+ {id:"early-years",n:"Early years",d:"Nursery practitioners, room leaders, managers and apprentices for day nurseries and school nurseries.",r:["Level 2 and 3 practitioners","Room leaders","Nursery managers","Bank and cover staff"]},
+ {id:"schools-sector",n:"Primary and secondary",d:"Teachers, teaching assistants, cover supervisors and support staff for primary and secondary schools.",r:["Class teachers","Teaching assistants","Cover supervisors","Midday supervisors"]},
+ {id:"send",n:"SEND",d:"Specialist staff for special schools, resource bases and pupil referral units.",r:["SEND teaching assistants","1:1 support workers","SEND teachers","Behaviour mentors"]},
+ {id:"further-education",n:"Further education",d:"Lecturers, assessors and learning support for colleges and training providers.",r:["Lecturers","Learning support","Assessors","Student support"]}];
+const areas=["Newcastle","Northumberland","Sunderland","Durham","Gateshead","North Tyneside","South Tyneside"];
+const slug=s=>s.toLowerCase().replace(/\s+/g,"-");
+const jobs=[
+ {id:"j1",t:"Level 3 Nursery Practitioner",a:"Sunderland",s:"early-years",ty:"Permanent",p:"£12.60 to £13.50/hr",h:"Full time, 40 hours"},
+ {id:"j2",t:"SEND Teaching Assistant",a:"Newcastle",s:"send",ty:"Permanent",p:"£22,000 to £24,000",h:"Term time, 32.5 hours"},
+ {id:"j3",t:"Nursery Room Leader",a:"Gateshead",s:"early-years",ty:"Permanent",p:"£26,000",h:"Full time"},
+ {id:"j4",t:"Primary Teaching Assistant",a:"North Tyneside",s:"schools-sector",ty:"Supply",p:"£14/hr",h:"Flexible days"},
+ {id:"j5",t:"Early Years Apprentice",a:"Durham",s:"early-years",ty:"Permanent",p:"Apprentice rate",h:"Full time"},
+ {id:"j7",t:"SEND Class Teacher",a:"Sunderland",s:"send",ty:"Permanent",p:"MPS/UPS + SEN allowance",h:"Full time"},
+ {id:"j8",t:"1:1 Support Assistant (autism)",a:"Durham",s:"send",ty:"Supply",p:"£13.50/hr",h:"Term time"},
+ {id:"j6",t:"Learning Support Assistant",a:"Northumberland",s:"further-education",ty:"Permanent",p:"£21,500",h:"Term time"}];
+const secName=id=>sectors.find(x=>x.id===id).n;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const jobCard=j=>`<a class="card job" href="#${j.id}"><div><h3>${j.t}</h3><div class="meta">${j.a} · ${secName(j.s)} · ${j.h}</div></div><div style="text-align:right"><div class="pay">${j.p}</div><span class="tag" style="margin:4px 0 0">${j.ty}</span></div></a>`;
+const $=id=>document.getElementById(id);
+$("sendjobs").innerHTML=jobs.filter(j=>j.s==="send").map(jobCard).join("");
+$("latest").innerHTML=jobs.slice(0,3).map(jobCard).join("");
+$("qsa").innerHTML+=areas.map(a=>`<option>${a}</option>`).join("");
+let fil="all",kw="";
+const filters=[["all","All"],["Permanent","Permanent"],["Supply","Supply"],...sectors.map(s=>[s.id,s.n])];
+function renderJobs(){
+ $("filt").innerHTML=filters.map(([k,l])=>`<button class="chip${k===fil?" on":""}" data-f="${k}">${l}</button>`).join("");
+ const list=jobs.filter(j=>(fil==="all"||j.ty===fil||j.s===fil)&&(!kw||(j.t+" "+j.a).toLowerCase().includes(kw)));
+ $("joblist").innerHTML=list.length?list.map(jobCard).join(""):`<div class="card">No jobs match that search yet. <a href="#register">Register</a> and we'll tell you when one comes in.</div>`;
+}
+$("filt").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){fil=b.dataset.f;kw="";renderJobs()}});
+$("qs").addEventListener("submit",e=>{e.preventDefault();kw=$("qsk").value.trim().toLowerCase()||$("qsa").value.toLowerCase();fil="all";location.hash="jobs";renderJobs()});
+const candForm=()=>`<form class="reg"><h3>Register as a candidate</h3><label>Full name<input required></label><label>Email<input type="email" required></label><label>Phone<input type="tel"></label><label>Preferred area<select>${areas.map(a=>`<option>${a}</option>`).join("")}</select></label><label>Sector<select>${sectors.map(s=>`<option>${s.n}</option>`).join("")}</select></label><label>Permanent or supply<select><option>Permanent</option><option>Supply</option><option>Either</option></select></label><label>CV (PDF)<input type="file" accept=".pdf"></label><button class="btn">Register</button><div class="ok">Thanks for registering. This is a concept, so nothing was sent.</div></form>`;
+const schoolForm=()=>`<form class="reg"><h3>Request staff</h3><label>Setting name<input required></label><label>Your name<input required></label><label>Email<input type="email" required></label><label>Setting type<select>${sectors.map(s=>`<option>${s.n}</option>`).join("")}</select></label><label>Role(s) needed<input placeholder="e.g. Level 3 practitioner x2"></label><label>Start date<input type="date"></label><button class="btn">Request staff</button><div class="ok">Thanks. This is a concept, so nothing was sent.</div></form>`;
+$("cf").innerHTML=candForm();$("sf").innerHTML=schoolForm();$("rf").innerHTML=candForm();
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;document.querySelectorAll(".tabs .chip").forEach(c=>c.classList.toggle("on",c===b));$("rf").innerHTML=b.dataset.r==="c"?candForm():schoolForm()});
+document.addEventListener("submit",e=>{const f=e.target;if(f.id==="qs")return;e.preventDefault();const ok=f.querySelector(".ok");if(ok)ok.style.display="block"});
+$("sectorgrid").innerHTML=sectors.map((s,i)=>`<a class="card ${["sage","peach","","sage"][i]}" href="#${s.id}"><h3>${s.n}</h3><p>${s.d}</p></a>`).join("");
+$("arealinks").innerHTML=areas.map(a=>`<a href="#area-${slug(a)}">${a}</a>`).join("");
+$("fsec").innerHTML=sectors.map(s=>`<a href="#${s.id}">${s.n}</a>`).join("");
+$("farea").innerHTML=areas.map(a=>`<a href="#area-${slug(a)}">${a}</a>`).join("");
+function show(name){document.querySelectorAll("[data-page]").forEach(p=>p.classList.toggle("show",p.dataset.page===name))}
+function route(){
+ const h=location.hash.slice(1)||"home";
+ $("nav").classList.remove("open");$("menu").setAttribute("aria-expanded","false");
+ document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+h));
+ const job=jobs.find(j=>j.id===h),sec=sectors.find(s=>s.id===h),area=areas.find(a=>"area-"+slug(a)===h);
+ if(h==="send"){show("send")}
+ else if(job){$("jobdetail").innerHTML=`<div><a href="#jobs">← All jobs</a><h1 style="margin-top:12px">${job.t}</h1><p><span class="tag">${job.a}</span><span class="tag">${secName(job.s)}</span><span class="tag">${job.ty}</span></p><p class="pay" style="font-size:20px">${job.p}</p><p>${job.h}. A friendly, well-rated setting looking for someone caring and reliable to join their team. Full job description, requirements and benefits go here.</p><p class="note">Sample vacancy for illustration only.</p></div>${candForm().replace("Register as a candidate","Apply for this job")}`;show("job")}
+ else if(sec){$("sectordetail").innerHTML=`<a href="#sectors">← All sectors</a><div class="split" style="margin-top:12px"><div><h1>${sec.n} recruitment in the North East</h1><p>${sec.d}</p><h3>Roles we fill</h3><p>${sec.r.map(r=>`<span class="tag">${r}</span>`).join("")}</p><div class="ctas"><a class="btn" href="#schools">Request staff</a><a class="btn ghost" href="#register">Find work</a></div></div><div><h3>Current ${sec.n.toLowerCase()} jobs</h3><div style="display:grid;gap:12px">${jobs.filter(j=>j.s===sec.id).map(jobCard).join("")||'<div class="card">New roles coming soon.</div>'}</div></div></div>`;show("sector")}
+ else if(area){$("areadetail").innerHTML=`<a href="#areas">← All areas</a><div class="split" style="margin-top:12px"><div><h1>Education recruitment in ${esc(area)}</h1><p>Nursery, school, SEND and college staff for settings in ${esc(area)} and nearby, from a local team who knows the area.</p><div class="ctas"><a class="btn" href="#schools">Request staff in ${esc(area)}</a><a class="btn ghost" href="#register">Find work in ${esc(area)}</a></div></div><div><h3>Jobs in ${esc(area)}</h3><div style="display:grid;gap:12px">${jobs.filter(j=>j.a===area).map(jobCard).join("")||'<div class="card">New roles coming soon.</div>'}</div></div></div>`;show("area")}
+ else if(document.querySelector(`[data-page="${h}"]`))show(h);else show("home");
+ if(h==="jobs")renderJobs();
+ window.scrollTo(0,0);
+}
+$("menu").addEventListener("click",()=>{const o=$("nav").classList.toggle("open");$("menu").setAttribute("aria-expanded",o)});
+window.addEventListener("hashchange",route);renderJobs();route();
+}
+</script>
+</body>
+</html>
