@@ -209,6 +209,6 @@ footer .cmyk i:nth-child(4){background:#f2f3f5}
 @media(max-width:600px){.vtab th,.vtab td{padding:10px 8px;font-size:.95rem}}
 .ticks.crosses li::before{content:"✕";border:0;transform:none;width:auto;height:auto;top:10px;left:2px;color:var(--m);font-weight:800}
 .vanfig svg{padding:8px}
-.vtop{display:grid;gap:8px 48px;align-items:end;margin-bottom:28px}
+.vtop{display:grid;gap:8px 48px;align-items:start;margin-bottom:28px}
 @media(min-width:900px){.vtop{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vtop .lead{margin-top:0}}
 .vanfig{max-width:1100px;margin:0 auto}
