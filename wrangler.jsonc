@@ -1,0 +1,14 @@
+{
+  // Cloudflare Worker that serves www.beseenprintandpromo.co.uk.
+  // Cloudflare Workers Builds deploys the main branch automatically.
+  "name": "beseen-print-promo",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  }
+  // The web addresses are added under "routes" when we switch over from Netlify.
+}

@@ -58,13 +58,8 @@ $("#qForm").addEventListener("submit",async e=>{
   const m=valid();if(m){$("#err").textContent=m;return;}
   if(step<3){step++;show();return;}
   const btn=$("#next");btn.disabled=true;btn.textContent="Sending…";
-  let sent=false;
-  try{
-    const r=await fetch("/",{method:"POST",body:new FormData($("#qForm"))});
-    sent=r.ok;
-  }catch(_){sent=false;}
-  btn.disabled=false;
-  finish(sent);
+  /* Sent by the form service (formsubmit.co), which then shows our thanks page. */
+  $("#qForm").submit();
 });
 $("#back").addEventListener("click",()=>{if(step>1){step--;show();}});
 $("#copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("#sum").textContent);$("#copy").textContent="Copied";}catch(_){$("#copy").textContent="Select the text to copy";}});
