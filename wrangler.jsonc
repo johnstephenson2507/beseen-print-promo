@@ -11,6 +11,10 @@
     "run_worker_first": true
   },
   // Lets branches other than the production one get their own preview address.
-  "previews": {}
-  // The web addresses are added under "routes" when we switch over from Netlify.
+  "previews": {},
+  // The live web addresses. Cloudflare manages their DNS records.
+  "routes": [
+    { "pattern": "www.beseenprintandpromo.co.uk", "custom_domain": true },
+    { "pattern": "beseenprintandpromo.co.uk", "custom_domain": true }
+  ]
 }
