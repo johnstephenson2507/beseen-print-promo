@@ -21,7 +21,7 @@ const goQuote=()=>{show();$("#quote").scrollIntoView({behavior:"smooth"});};
 
 /* links from product pages arrive as index.html#quote-workwear etc. */
 const SLUGS={"workwear":"Workwear","print":"Print","packaging":"Packaging","promotional-products":"Promotional products"};
-const fromHash=()=>{const m=location.hash.match(/^#quote-([a-z-]+)$/);if(m&&SLUGS[m[1]]){box(SLUGS[m[1]]).checked=true;syncTogs();step=1;setTimeout(goQuote,60);}};
+const fromHash=()=>{const m=location.hash.match(/^#quote-([a-z-]+)$/);if(m&&SLUGS[m[1]]){box(SLUGS[m[1]]).checked=true;try{const b=sessionStorage.getItem("bs-brief");if(b){$("#brief").value=b;sessionStorage.removeItem("bs-brief");}}catch(_){}syncTogs();step=1;setTimeout(goQuote,60);}};
 fromHash();addEventListener("hashchange",fromHash);
 
 $("#askForm").addEventListener("submit",e=>{

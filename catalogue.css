@@ -1,0 +1,43 @@
+/* Clothing catalogue page (Ralawise garments). Classes start k- so they never clash with styles.css. */
+.k-collage{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:12px;aspect-ratio:5/4.4;margin:0}
+.k-collage div{position:relative;border-radius:6px;overflow:hidden;background:#ececea}
+.k-collage div:first-child{grid-row:span 2;border-top:10px solid var(--y)}
+.k-collage div:nth-child(2){border-top:10px solid var(--c)}.k-collage div:nth-child(3){border-top:10px solid var(--m)}
+.k-collage img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.k-collage span{position:absolute;left:10px;bottom:10px;background:#111318;color:#fff;font:700 1rem var(--display);padding:4px 10px;border-radius:3px}
+.k-cols{display:grid;gap:18px;margin-top:30px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.k-col{display:flex;flex-direction:column;background:var(--paper);border-radius:6px;overflow:hidden;border-top:10px solid var(--t)}
+.k-col img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 22%;display:block;background:#ececea}
+.k-col .k-b{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.k-col p{color:var(--muted);margin:0}
+.k-col .btn{margin-top:auto;align-self:flex-start;min-height:44px;font-size:1.05rem}
+.k-cat{background:var(--paper)}
+.k-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:26px 0 8px}
+.k-chips{display:flex;flex-wrap:wrap;gap:8px}
+.k-chip{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:0 16px;min-height:44px;font:600 1rem var(--body);cursor:pointer}
+.k-chip:hover{border-color:var(--m)}
+.k-chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.k-search{min-height:46px;width:min(100%,280px);padding:8px 14px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:16px var(--body)}
+.k-search:focus{border-color:var(--m);outline:none}
+.k-status{color:var(--muted);font-weight:500;min-height:1.6em;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.k-status button{border:0;background:none;color:var(--m);font:600 1rem var(--body);cursor:pointer;text-decoration:underline;min-height:44px}
+.k-grid{display:grid;gap:18px;margin-top:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr))}
+.k-card{display:flex;flex-direction:column;background:var(--bg);border-radius:6px;overflow:hidden;border-bottom:6px solid var(--t)}
+.k-ph{position:relative;background:#ececea;aspect-ratio:5/6;overflow:hidden}
+.k-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.k-ph img.k-pk{object-fit:contain;padding:6%;background:#fff}
+.k-back{position:absolute;right:10px;bottom:10px;border:0;border-radius:3px;background:#111318;color:#fff;font:600 .9rem var(--body);padding:0 12px;min-height:36px;cursor:pointer}
+.k-tag{position:absolute;top:10px;left:10px;background:#111318;color:#fff;font:700 .85rem var(--display);padding:3px 8px;border-radius:3px}
+.k-card .k-b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.k-brand{color:var(--muted);font-size:.9rem;font-weight:600}
+.k-card h3{font-size:1.35rem}
+.k-meta{color:var(--muted);font-size:.92rem;margin:0}
+.k-cname{font-size:.92rem;font-weight:600;margin-top:4px}
+.k-sw{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.k-sw button{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:var(--s);cursor:pointer;padding:0;position:relative}
+.k-sw button::after{content:"";position:absolute;inset:-8px}
+.k-sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--m)}
+.k-more{font-size:.85rem;color:var(--muted);font-weight:600;white-space:nowrap}
+.k-card .btn{margin-top:auto;min-height:46px;font-size:1.05rem;width:100%}
+.k-empty{padding:40px 20px;text-align:center;border:2px dashed var(--line);border-radius:6px;grid-column:1/-1}
+@media(max-width:600px){.k-collage{aspect-ratio:auto;grid-template-rows:200px 200px}}
