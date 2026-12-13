@@ -12,6 +12,8 @@
   },
   // Lets branches other than the production one get their own preview address.
   "previews": {},
+  // Keeps the test addresses on workers.dev working now the real domain is attached.
+  "preview_urls": true,
   // The live web addresses. Cloudflare manages their DNS records.
   "routes": [
     { "pattern": "www.beseenprintandpromo.co.uk", "custom_domain": true },
