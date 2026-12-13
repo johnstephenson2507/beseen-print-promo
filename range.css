@@ -35,3 +35,6 @@
 .r-taste li{border:1px solid #3a3f49;border-radius:99px;padding:6px 14px;font-weight:600;color:#e9ebef}
 .r-more{margin-top:20px;padding:14px 18px;border-left:6px solid var(--t);background:var(--paper);border-radius:4px;font-weight:600}
 .r-more a{color:var(--m)}
+/* Square photos for the "Print ideas" page, where products are wide and tall. */
+.r-gal.r-sq figure{aspect-ratio:1}
+.r-gal.r-sq img{object-position:50% 50%}
